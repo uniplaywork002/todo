@@ -44,8 +44,8 @@ RUN npm install -g n \
     && n stable \
     && npm update -g npm
 
-ARG APP_UID=1000
-ARG APP_GID=1000
+ARG UID=1000
+ARG GID=1000
 
-RUN groupadd -g ${APP_GID} appgroup \
-    && useradd -u ${APP_UID} -g ${APP_GID} -m appuser
+RUN groupadd -g ${GID} appgroup \
+    && useradd -u ${UID} -g ${GID} -m appuser
