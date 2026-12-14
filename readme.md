@@ -6,13 +6,13 @@
 
 GitHubからプロジェクトをローカル環境にコピーします。
 
-```bash
-git clone リポジトリのURL
+```
+git clone https://github.com/uniplaywork002/todo.git
 ```
 
 取得したプロジェクトのディレクトリに移動します。
 
-```bash
+```
 cd プロジェクト名
 ```
 
@@ -28,7 +28,7 @@ Dockerは、アプリケーションの実行に必要な環境をコンテナ�
 
 プロジェクトのルートディレクトリで、以下のコマンドを実行します。
 
-```bash
+```
 docker compose up -d
 ```
 
@@ -40,7 +40,7 @@ Docker Composeに定義されたコンテナが作成・起動されます。
 
 コンテナが正常に起動したか確認します。
 
-```bash
+```
 docker compose ps
 ```
 
@@ -48,7 +48,7 @@ docker compose ps
 
 Laravelのコマンドを実行するため、PHPのコンテナに入ります。
 
-```bash
+```
 docker compose exec web bash
 ```
 
@@ -58,7 +58,7 @@ docker compose exec web bash
 
 Composerを使用して、Laravelの実行に必要なパッケージをインストールします。
 
-```bash
+```
 composer install
 ```
 
@@ -70,7 +70,7 @@ Composerは、PHPのライブラリやパッケージを管理するツールで
 
 Laravelを動作させるために必要なアプリケーションキー（APP_KEY）を生成します。
 
-```bash
+```
 php artisan key:generate
 ```
 
@@ -82,7 +82,7 @@ php artisan key:generate
 
 Laravelからデータベースを利用できるように、マイグレーションを実行します。
 
-```bash
+```
 php artisan migrate
 ```
 
@@ -96,7 +96,7 @@ php artisan migrate
 
 フロントエンドの開発に必要なパッケージをインストールします。
 
-```bash
+```
 npm install
 ```
 
@@ -106,7 +106,7 @@ npmを使用して、`package.json` に記載されたパッケージをイン�
 
 CSSやJavaScriptなどのフロントエンド開発をサポートするViteを起動します。
 
-```bash
+```
 npm run dev
 ```
 
