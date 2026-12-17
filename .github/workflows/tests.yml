@@ -1,0 +1,57 @@
+name: Laravel Tests
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ソースコードを取得
+        uses: actions/checkout@v4
+
+      # PHP環境
+      - name: PHPをセットアップ
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Composer依存関係をインストール
+        working-directory: ./src
+        run: composer install --prefer-dist --no-progress
+
+      - name: 環境設定
+        working-directory: ./src
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # Node.js環境
+      - name: Node.jsをセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: npm依存関係をインストール
+        working-directory: ./src
+        run: npm ci
+
+      - name: React・TypeScriptのビルド
+        working-directory: ./src
+        run: npm run build
+
+      # PHPUnitテスト
+      - name: PHPUnitテスト
+        working-directory: ./src
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: php artisan test
