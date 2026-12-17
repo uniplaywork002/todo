@@ -23,9 +23,11 @@ jobs:
           coverage: none
 
       - name: Composer依存関係をインストール
+        working-directory: ./src
         run: composer install --prefer-dist --no-progress
 
       - name: 環境設定
+        working-directory: ./src
         run: |
           cp .env.example .env
           php artisan key:generate
@@ -36,15 +38,19 @@ jobs:
         with:
           node-version: '26'
           cache: npm
+          cache-dependency-path: src/package-lock.json
 
       - name: npm依存関係をインストール
-        run: npm install
+        working-directory: ./src
+        run: npm ci
 
       - name: React・TypeScriptのビルド
+        working-directory: ./src
         run: npm run build
 
       # PHPUnitテスト
       - name: PHPUnitテスト
+        working-directory: ./src
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: ':memory:'
