@@ -1,0 +1,79 @@
+.heading {
+    color: $gray-900;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.description {
+    margin-top: 0.25rem;
+    color: $gray-600;
+    font-size: 0.875rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.error {
+    margin-top: 0.5rem;
+}
+
+.unverified {
+    margin-top: 0.5rem;
+    color: $gray-800;
+    font-size: 0.875rem;
+}
+
+.verificationLink {
+    border-radius: 0.375rem;
+    color: $gray-600;
+    font-size: 0.875rem;
+    text-decoration: underline;
+
+    &:hover {
+        color: $gray-900;
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow:
+            0 0 0 2px $white,
+            0 0 0 4px $indigo-500;
+    }
+}
+
+.status {
+    margin-top: 0.5rem;
+    color: $green-600;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.success {
+    color: $gray-600;
+    font-size: 0.875rem;
+}
+
+.transition {
+    transition: all 150ms ease-in-out;
+}
+
+.transitionFrom,
+.transitionTo {
+    opacity: 0;
+}

@@ -6,6 +6,7 @@ import SecondaryButton from '@/Components/SecondaryButton';
 import TextInput from '@/Components/TextInput';
 import { useForm } from '@inertiajs/react';
 import { FormEventHandler, useRef, useState } from 'react';
+import styles from './DeleteUserForm.module.scss';
 
 export default function DeleteUserForm({
     className = '',
@@ -50,13 +51,13 @@ export default function DeleteUserForm({
     };
 
     return (
-        <section className={`space-y-6 ${className}`}>
+        <section className={`${styles.section} ${className}`}>
             <header>
-                <h2 className="text-lg font-medium text-gray-900">
+                <h2 className={styles.heading}>
                     Delete Account
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <p className={styles.description}>
                     Once your account is deleted, all of its resources and data
                     will be permanently deleted. Before deleting your account,
                     please download any data or information that you wish to
@@ -69,19 +70,19 @@ export default function DeleteUserForm({
             </DangerButton>
 
             <Modal show={confirmingUserDeletion} onClose={closeModal}>
-                <form onSubmit={deleteUser} className="p-6">
-                    <h2 className="text-lg font-medium text-gray-900">
+                <form onSubmit={deleteUser} className={styles.form}>
+                    <h2 className={styles.heading}>
                         Are you sure you want to delete your account?
                     </h2>
 
-                    <p className="mt-1 text-sm text-gray-600">
+                    <p className={styles.description}>
                         Once your account is deleted, all of its resources and
                         data will be permanently deleted. Please enter your
                         password to confirm you would like to permanently delete
                         your account.
                     </p>
 
-                    <div className="mt-6">
+                    <div className={styles.passwordField}>
                         <InputLabel
                             htmlFor="password"
                             value="Password"
@@ -97,23 +98,26 @@ export default function DeleteUserForm({
                             onChange={(e) =>
                                 setData('password', e.target.value)
                             }
-                            className="mt-1 block w-3/4"
+                            className={styles.input}
                             isFocused
                             placeholder="Password"
                         />
 
                         <InputError
                             message={errors.password}
-                            className="mt-2"
+                            className={styles.error}
                         />
                     </div>
 
-                    <div className="mt-6 flex justify-end">
+                    <div className={styles.actions}>
                         <SecondaryButton onClick={closeModal}>
                             Cancel
                         </SecondaryButton>
 
-                        <DangerButton className="ms-3" disabled={processing}>
+                        <DangerButton
+                            className={styles.deleteButton}
+                            disabled={processing}
+                        >
                             Delete Account
                         </DangerButton>
                     </div>

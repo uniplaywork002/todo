@@ -1,0 +1,65 @@
+.status {
+    margin-bottom: 1rem;
+    color: $green-600;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.error {
+    margin-top: 0.5rem;
+}
+
+.passwordField {
+    margin-top: 1rem;
+}
+
+.remember {
+    display: block;
+    margin-top: 1rem;
+}
+
+.rememberLabel {
+    display: flex;
+    align-items: center;
+}
+
+.rememberText {
+    margin-inline-start: 0.5rem;
+    color: $gray-600;
+    font-size: 0.875rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.forgotLink {
+    border-radius: 0.375rem;
+    color: $gray-600;
+    font-size: 0.875rem;
+    text-decoration: underline;
+
+    &:hover {
+        color: $gray-900;
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow:
+            0 0 0 2px $white,
+            0 0 0 4px $indigo-500;
+    }
+}
+
+.loginButton {
+    margin-inline-start: 1rem;
+}

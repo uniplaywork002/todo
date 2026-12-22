@@ -1,0 +1,48 @@
+.heading {
+    color: $gray-800;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.page {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+
+    > * + * {
+        margin-top: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+.panel {
+    padding: 1rem;
+    background-color: $white;
+    box-shadow:
+        0 1px 3px 0 rgb(0 0 0 / 0.1),
+        0 1px 2px -1px rgb(0 0 0 / 0.1);
+
+    @media (min-width: 640px) {
+        padding: 2rem;
+        border-radius: 0.5rem;
+    }
+}
+
+.formSection {
+    max-width: 36rem;
+}

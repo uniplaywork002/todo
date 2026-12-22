@@ -1,0 +1,66 @@
+/* 全要素の余白・サイズ計算をリセット */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ページ全体 */
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 見出し・文章 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* リストの黒丸・数字を消す */
+ul,
+ol {
+    list-style: none;
+}
+
+/* リンクの初期装飾を消す */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ボタン・入力欄の初期装飾を統一 */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ボタンの初期装飾を消す */
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* 画像が親要素からはみ出さないようにする */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* テーブルの余白を統一 */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}

@@ -6,6 +6,7 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
+import styles from './Login.module.scss';
 
 export default function Login({
     status,
@@ -33,7 +34,7 @@ export default function Login({
             <Head title="Log in" />
 
             {status && (
-                <div className="mb-4 text-sm font-medium text-green-600">
+                <div className={styles.status}>
                     {status}
                 </div>
             )}
@@ -47,16 +48,19 @@ export default function Login({
                         type="email"
                         name="email"
                         value={data.email}
-                        className="mt-1 block w-full"
+                        className={styles.input}
                         autoComplete="username"
                         isFocused={true}
                         onChange={(e) => setData('email', e.target.value)}
                     />
 
-                    <InputError message={errors.email} className="mt-2" />
+                    <InputError
+                        message={errors.email}
+                        className={styles.error}
+                    />
                 </div>
 
-                <div className="mt-4">
+                <div className={styles.passwordField}>
                     <InputLabel htmlFor="password" value="Password" />
 
                     <TextInput
@@ -64,16 +68,19 @@ export default function Login({
                         type="password"
                         name="password"
                         value={data.password}
-                        className="mt-1 block w-full"
+                        className={styles.input}
                         autoComplete="current-password"
                         onChange={(e) => setData('password', e.target.value)}
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError
+                        message={errors.password}
+                        className={styles.error}
+                    />
                 </div>
 
-                <div className="mt-4 block">
-                    <label className="flex items-center">
+                <div className={styles.remember}>
+                    <label className={styles.rememberLabel}>
                         <Checkbox
                             name="remember"
                             checked={data.remember}
@@ -84,23 +91,26 @@ export default function Login({
                                 )
                             }
                         />
-                        <span className="ms-2 text-sm text-gray-600">
+                        <span className={styles.rememberText}>
                             Remember me
                         </span>
                     </label>
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
+                <div className={styles.actions}>
                     {canResetPassword && (
                         <Link
                             href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className={styles.forgotLink}
                         >
                             Forgot your password?
                         </Link>
                     )}
 
-                    <PrimaryButton className="ms-4" disabled={processing}>
+                    <PrimaryButton
+                        className={styles.loginButton}
+                        disabled={processing}
+                    >
                         Log in
                     </PrimaryButton>
                 </div>

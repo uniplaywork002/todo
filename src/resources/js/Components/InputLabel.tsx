@@ -1,4 +1,5 @@
 import { LabelHTMLAttributes } from 'react';
+import styles from './InputLabel.module.scss';
 
 export default function InputLabel({
     value,
@@ -9,10 +10,7 @@ export default function InputLabel({
     return (
         <label
             {...props}
-            className={
-                `block text-sm font-medium text-gray-700 ` +
-                className
-            }
+            className={`${styles.label} ${className}`}
         >
             {value ? value : children}
         </label>
