@@ -7,7 +7,6 @@
         "strict": true,
         "isolatedModules": true,
         "target": "ESNext",
-        "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "skipLibCheck": true,
         "noEmit": true,

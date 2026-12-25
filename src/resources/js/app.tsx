@@ -1,5 +1,4 @@
-import '../css/app.css';
-
+import '../scss/app.scss';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';

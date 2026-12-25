@@ -4,6 +4,7 @@ import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState } from 'react';
+import styles from './AuthenticatedLayout.module.scss';
 
 export default function Authenticated({
     header,
@@ -15,18 +16,18 @@ export default function Authenticated({
         useState(false);
 
     return (
-        <div className="min-h-screen bg-gray-100">
-            <nav className="border-b border-gray-100 bg-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-16 justify-between">
-                        <div className="flex">
-                            <div className="flex shrink-0 items-center">
+        <div className={styles.layout}>
+            <nav className={styles.nav}>
+                <div className={styles.container}>
+                    <div className={styles.navInner}>
+                        <div className={styles.left}>
+                            <div className={styles.logoWrapper}>
                                 <Link href="/">
-                                    <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
+                                    <ApplicationLogo className={styles.logo} />
                                 </Link>
                             </div>
 
-                            <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div className={styles.desktopNav}>
                                 <NavLink
                                     href={route('dashboard')}
                                     active={route().current('dashboard')}
@@ -36,19 +37,19 @@ export default function Authenticated({
                             </div>
                         </div>
 
-                        <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                            <div className="relative ms-3">
+                        <div className={styles.desktopUser}>
+                            <div className={styles.dropdownWrapper}>
                                 <Dropdown>
                                     <Dropdown.Trigger>
-                                        <span className="inline-flex rounded-md">
+                                        <span className={styles.triggerWrapper}>
                                             <button
                                                 type="button"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-white px-3 py-2 text-sm font-medium leading-4 text-gray-500 transition duration-150 ease-in-out hover:text-gray-700 focus:outline-none"
+                                                className={styles.userButton}
                                             >
                                                 {user.name}
 
                                                 <svg
-                                                    className="-me-0.5 ms-2 h-4 w-4"
+                                                    className={styles.arrowIcon}
                                                     xmlns="http://www.w3.org/2000/svg"
                                                     viewBox="0 0 20 20"
                                                     fill="currentColor"
@@ -81,17 +82,18 @@ export default function Authenticated({
                             </div>
                         </div>
 
-                        <div className="-me-2 flex items-center sm:hidden">
+                        <div className={styles.mobileToggle}>
                             <button
+                                type="button"
                                 onClick={() =>
                                     setShowingNavigationDropdown(
                                         (previousState) => !previousState,
                                     )
                                 }
-                                className="inline-flex items-center justify-center rounded-md p-2 text-gray-400 transition duration-150 ease-in-out hover:bg-gray-100 hover:text-gray-500 focus:bg-gray-100 focus:text-gray-500 focus:outline-none"
+                                className={styles.toggleButton}
                             >
                                 <svg
-                                    className="h-6 w-6"
+                                    className={styles.toggleIcon}
                                     stroke="currentColor"
                                     fill="none"
                                     viewBox="0 0 24 24"
@@ -99,8 +101,8 @@ export default function Authenticated({
                                     <path
                                         className={
                                             !showingNavigationDropdown
-                                                ? 'inline-flex'
-                                                : 'hidden'
+                                                ? styles.iconVisible
+                                                : styles.iconHidden
                                         }
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
@@ -110,8 +112,8 @@ export default function Authenticated({
                                     <path
                                         className={
                                             showingNavigationDropdown
-                                                ? 'inline-flex'
-                                                : 'hidden'
+                                                ? styles.iconVisible
+                                                : styles.iconHidden
                                         }
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
@@ -125,12 +127,13 @@ export default function Authenticated({
                 </div>
 
                 <div
-                    className={
-                        (showingNavigationDropdown ? 'block' : 'hidden') +
-                        ' sm:hidden'
-                    }
+                    className={`${styles.mobileNav} ${
+                        showingNavigationDropdown
+                            ? styles.mobileNavOpen
+                            : styles.mobileNavClosed
+                    }`}
                 >
-                    <div className="space-y-1 pb-3 pt-2">
+                    <div className={styles.mobileDashboard}>
                         <ResponsiveNavLink
                             href={route('dashboard')}
                             active={route().current('dashboard')}
@@ -139,17 +142,17 @@ export default function Authenticated({
                         </ResponsiveNavLink>
                     </div>
 
-                    <div className="border-t border-gray-200 pb-1 pt-4">
-                        <div className="px-4">
-                            <div className="text-base font-medium text-gray-800">
+                    <div className={styles.mobileUser}>
+                        <div className={styles.userInfo}>
+                            <div className={styles.userName}>
                                 {user.name}
                             </div>
-                            <div className="text-sm font-medium text-gray-500">
+                            <div className={styles.userEmail}>
                                 {user.email}
                             </div>
                         </div>
 
-                        <div className="mt-3 space-y-1">
+                        <div className={styles.mobileLinks}>
                             <ResponsiveNavLink href={route('profile.edit')}>
                                 Profile
                             </ResponsiveNavLink>
@@ -166,9 +169,11 @@ export default function Authenticated({
             </nav>
 
             {header && (
-                <header className="bg-white shadow">
-                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                        {header}
+                <header className={styles.header}>
+                    <div className={styles.container}>
+                        <div className={styles.headerContent}>
+                            {header}
+                        </div>
                     </div>
                 </header>
             )}

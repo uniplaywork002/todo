@@ -5,6 +5,7 @@ import TextInput from '@/Components/TextInput';
 import { Transition } from '@headlessui/react';
 import { useForm } from '@inertiajs/react';
 import { FormEventHandler, useRef } from 'react';
+import styles from './UpdatePasswordForm.module.scss';
 
 export default function UpdatePasswordForm({
     className = '',
@@ -49,19 +50,19 @@ export default function UpdatePasswordForm({
     };
 
     return (
-        <section className={className}>
+        <section className={`${styles.section} ${className}`}>
             <header>
-                <h2 className="text-lg font-medium text-gray-900">
+                <h2 className={styles.heading}>
                     Update Password
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <p className={styles.description}>
                     Ensure your account is using a long, random password to stay
                     secure.
                 </p>
             </header>
 
-            <form onSubmit={updatePassword} className="mt-6 space-y-6">
+            <form onSubmit={updatePassword} className={styles.form}>
                 <div>
                     <InputLabel
                         htmlFor="current_password"
@@ -76,13 +77,13 @@ export default function UpdatePasswordForm({
                             setData('current_password', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full"
+                        className={styles.input}
                         autoComplete="current-password"
                     />
 
                     <InputError
                         message={errors.current_password}
-                        className="mt-2"
+                        className={styles.error}
                     />
                 </div>
 
@@ -95,11 +96,14 @@ export default function UpdatePasswordForm({
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
                         type="password"
-                        className="mt-1 block w-full"
+                        className={styles.input}
                         autoComplete="new-password"
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError
+                        message={errors.password}
+                        className={styles.error}
+                    />
                 </div>
 
                 <div>
@@ -115,27 +119,29 @@ export default function UpdatePasswordForm({
                             setData('password_confirmation', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full"
+                        className={styles.input}
                         autoComplete="new-password"
                     />
 
                     <InputError
                         message={errors.password_confirmation}
-                        className="mt-2"
+                        className={styles.error}
                     />
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <PrimaryButton disabled={processing}>Save</PrimaryButton>
+                <div className={styles.actions}>
+                    <PrimaryButton disabled={processing}>
+                        Save
+                    </PrimaryButton>
 
                     <Transition
                         show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
+                        enter={styles.transitionEnter}
+                        enterFrom={styles.transitionEnterFrom}
+                        leave={styles.transitionLeave}
+                        leaveTo={styles.transitionLeaveTo}
                     >
-                        <p className="text-sm text-gray-600">
+                        <p className={styles.success}>
                             Saved.
                         </p>
                     </Transition>

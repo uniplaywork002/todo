@@ -1,4 +1,5 @@
 import { HTMLAttributes } from 'react';
+import styles from './InputError.module.scss';
 
 export default function InputError({
     message,
@@ -8,7 +9,7 @@ export default function InputError({
     return message ? (
         <p
             {...props}
-            className={'text-sm text-red-600 ' + className}
+            className={`${styles.error} ${className}`}
         >
             {message}
         </p>

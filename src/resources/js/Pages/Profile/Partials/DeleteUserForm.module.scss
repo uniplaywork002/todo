@@ -1,0 +1,45 @@
+.section {
+    > * + * {
+        margin-top: 1.5rem;
+    }
+}
+
+.heading {
+    color: $gray-900;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.description {
+    margin-top: 0.25rem;
+    color: $gray-600;
+    font-size: 0.875rem;
+}
+
+.form {
+    padding: 1.5rem;
+}
+
+.passwordField {
+    margin-top: 1.5rem;
+}
+
+.input {
+    display: block;
+    width: 75%;
+    margin-top: 0.25rem;
+}
+
+.error {
+    margin-top: 0.5rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.deleteButton {
+    margin-inline-start: 0.75rem;
+}
